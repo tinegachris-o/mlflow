@@ -15,8 +15,8 @@ import dagshub
 import logging
 import dagshub
 
-dagshub.init(repo_owner='bappymalik4161', repo_name='mlflow-test', mlflow=True)
-
+#dagshub.init(repo_owner='bappymalik4161', repo_name='mlflow-test', mlflow=True)
+dagshub.init(repo_owner='tinegachris-o', repo_name='mlflow', mlflow=True)
 logging.basicConfig(level=logging.WARN)
 logger = logging.getLogger(__name__)
 
@@ -80,7 +80,9 @@ if __name__ == "__main__":
 
         
         # For remote server only (Dagshub)
-        remote_server_uri = "https://dagshub.com/bappymalik4161/mlflow-test.mlflow"
+        #https://dagshub.com/tinegachris-o/mlflow.mlflow
+        #https://dagshub.com/bappymalik4161/mlflow-test.mlflow
+        remote_server_uri = "https://dagshub.com/tinegachris-o/mlflow.mlflow"
         mlflow.set_tracking_uri(remote_server_uri)
 
 
@@ -88,7 +90,7 @@ if __name__ == "__main__":
         tracking_url_type_store = urlparse(mlflow.get_tracking_uri()).scheme
 
         # Model registry does not work with file store
-        if tracking_url_type_store != "file":
+        if tracking_url_type_store !="file":
             # Register the model
             # There are other ways to use the Model Registry, which depends on the use case,
             # please refer to the doc for more information:
